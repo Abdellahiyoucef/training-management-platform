@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+<style>
+    .main-header .logo {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .main-header .logo img {
+        width: auto; /* لتجنب التشويه */
+        height: 40px; /* يمكن تعديل الارتفاع حسب الرغبة */
+        object-fit: contain; /* للحفاظ على نسبة العرض والارتفاع الصحيحة */
+        margin-right: 10px; /* فصل الصورة عن النص */
+    }
+
+    .main-header .logo b {
+        font-size: 20px; /* تخصيص حجم الخط */
+    }
+</style>

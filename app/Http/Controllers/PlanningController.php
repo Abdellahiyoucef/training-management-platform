@@ -9,7 +9,7 @@ class PlanningController extends Controller
 {
     public function index()
     {
-        $plannings = Planning::with('formation')->get();
+        $plannings = Planning::with('formation')->paginate(1);
         return view('plannings.index', compact('plannings'));
     }
 

@@ -8,51 +8,90 @@
 
 @section('content')
 <div class="card">
-<div class="card-header">
-@can('ajouter-utilisateur')
-    <a href="{{ route('users.create') }}" class="btn btn-primary">Ajouter un utilisateur</a> <br><br>
-    @endcan
-
+    <div class="card-header">
+        @can('ajouter-utilisateur')
+            <a href="{{ route('users.create') }}" class="btn btn-dark float-right mx-2">
+                <i class="fas fa-plus-circle"></i> Ajouter un utilisateur
+            </a>
+        @endcan
     </div>
     <div class="card-body">
-    <table class="table "> 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
+        <table class="table table-bordered">
+            <thead>
                 <tr>
-                    <td>{{ $user->id }}</td>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>
-                        @foreach($user->getRoleNames() as $role)
-                            <button class="btn btn-success btn-sm">{{ $role }}</button>
-                        @endforeach
-                    </td>
-                    <td>
-                        <form action="{{ route('users.destroy', $user->id) }}" method="POST" style="display:inline-block;">
-                        @can('modifier-utilisateur')
-                         <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-sm">Modifier</a>
-                         @endcan
-
-                         @can('supprimer-utilisateur')
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">Supprimer</button>
-                        </form>
-                        @endcan
-                    </td>
+                    <th>#</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Actions</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach ($users as $user)
+                    <tr>
+                        <td>{{ $user->id }}</td>
+                        <td>{{ $user->name }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>
+                            @foreach($user->getRoleNames() as $role)
+                                <span class="badge bg-success">{{ $role }}</span>
+                            @endforeach
+                        </td>
+                        <td>
+                            @can('modifier-utilisateur')
+                                <a href="{{ route('users.edit', $user->id) }}" class="btn btn-warning btn-sm" title="Modifier">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </a>
+                            @endcan
+
+                            @can('supprimer-utilisateur')
+                                <button type="button" class="btn btn-danger btn-sm"title="supprimer"
+                                 onclick="confirmDelete('{{ route('users.destroy', $user->id) }}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            @endcan
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-center mt-3">
+            {{ $users->links() }}
+        </div>
     </div>
+</div>
+
+<!-- Modal de confirmation de suppression -->
+<div class="modal fade" id="deleteConfirmation" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="deleteForm" method="POST">
+        @csrf
+        @method('DELETE')
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteConfirmationLabel">Confirmation</h5>
+        </div>
+        <div class="modal-body">
+          <p>Est ce que vous voulez supprimer cet utilisateur ?</p>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        </div>
+      </form>
     </div>
+  </div>
+</div>
+</div>
+
+@endsection
+
+@section('js')
+<script>
+    function confirmDelete(deleteUrl) {
+        document.getElementById('deleteForm').action = deleteUrl;
+        var deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmation'));
+        deleteModal.show();
+    }
+</script>
 @endsection

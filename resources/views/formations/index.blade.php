@@ -7,20 +7,23 @@
 @endsection
 
 @section('content')
+
     <div class="card">
         <div class="card-header">
-        @can('ajouter-formation') 
-            <a href="{{ route('formations.create') }}" class="btn btn-primary">Ajouter Formation</a>
+            <h3 class="card-title">Formations</h3>
+            @can('ajouter-formation') 
+                <a href="{{ route('formations.create') }}" class="btn btn-dark float-right mx-2">
+                    <i class="fas fa-plus-circle"></i> Ajouter Formation
+                </a>
             @endcan
-
         </div>
         <div class="card-body">
-            <table class="table">
+            <table class="table table-bordered">
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
-                        <th>Period</th>
+                        <th>Nom</th>
+                        <th>Période</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -31,28 +34,61 @@
                             <td>{{ $formation->nom_formation }}</td>
                             <td>{{ $formation->periode_formation }}</td>
                             <td>
-                            @can('modifier-formation')
-                                <a href="{{ route('formations.edit', $formation) }}" class="btn btn-warning btn-sm">Modifier</a>
-
+                                @can('modifier-formation')
+                                    <a href="{{ route('formations.edit', $formation) }}" class="btn btn-warning btn-sm"title="Modifier">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
                                 @endcan
 
                                 @can('supprimer-formation')
-
-                                <form action="{{ route('formations.destroy', $formation) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet Formation ?')">Supprimer</button>
-                                    </form>
-                                    @endcan
-
-
+                                    <button type="button" class="btn btn-danger btn-sm" title="supprimer"
+                                        data-id="{{ route('formations.destroy', $formation->id) }}" 
+                                        onclick="confirmDelete(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
+
+            <div class="d-flex justify-content-center mt-3">
+                {{ $formations->links() }}
+            </div>
         </div>
     </div>
 
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal fade" id="deleteConfirmation" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="deleteForm" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirmation</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>Voulez-vous vraiment supprimer cette formation ?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
+@endsection
+
+@section('js')
+<script>
+    function confirmDelete(button) {
+        document.getElementById('deleteForm').action = button.getAttribute('data-id');
+        var deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmation'));
+        deleteModal.show();
+    }
+</script>
 @endsection

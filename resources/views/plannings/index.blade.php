@@ -9,17 +9,21 @@
 @section('content')
     <div class="card">
         <div class="card-header">
-            <a href="{{ route('plannings.create') }}" class="btn btn-primary">Ajouter un Planning</a>
+            <h3 class="card-title">Planning des formations</h3>
+            <a href="{{ route('plannings.create') }}" class="btn btn-dark float-right mx-2">
+                <i class="fas fa-plus-circle"></i> Ajouter un Planning
+            </a>
         </div>
+
         <div class="card-body">
-            <table class="table">
+            <table class="table table-bordered">
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Nom_Formateur</th>
-                        <th>Date_Début</th>
-                        <th>Date_Fin</th>
-                        <th>Lieu_Formation</th>
+                        <th>Nom du Formateur</th>
+                        <th>Date Début</th>
+                        <th>Date Fin</th>
+                        <th>Lieu de Formation</th>
                         <th>Formation</th>
                         <th>Actions</th>
                     </tr>
@@ -34,20 +38,69 @@
                             <td>{{ $planning->lieu_formation }}</td>
                             <td>{{ $planning->formation->nom_formation }}</td>
                             <td>
-                            <a href="{{ route('formulaires.create', ['planning_id' => $planning->id]) }}" class="btn btn-primary">
-                                Créer le lien de formation</a>
-                                <!-- <a href="{{ route('formulaires.create') }}" class="btn btn-primary">Créer le lien de formation</a> -->
-                                <a href="{{ route('plannings.edit', $planning) }}" class="btn btn-warning btn-sm">Modifier</a>
-                                <form action="{{ route('plannings.destroy', $planning) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet Planning ?')">Supprimer</button>
-                                    </form>
+                                <a href="{{ route('plannings.edit', $planning) }}" class="btn btn-warning btn-sm"title="Modifier">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </a>
+
+                                @can('supprimer-plannings')
+                                    <button type="button" class="btn btn-danger btn-sm"title="supprimer"
+                                            onclick="confirmDelete('{{ route('plannings.destroy', $planning->id) }}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                @endcan
+
+                                <a href="{{ route('formulaires.create', ['planning_id' => $planning->id]) }}"
+                                   class="btn btn-primary btn-sm"
+                                   title="Créer le lien du formulaire d’évaluation pour la formation">
+                                   <i class="fas fa-link"></i> </a>
+
+                                <a href="{{ route('feedbacks.show', ['planning' => $planning->id]) }}"
+                                   class="btn btn-success btn-sm"title="Voir les feedbacks">
+                                    <i class="fas fa-comments"></i>
+                                </a>
+
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-center mt-3">
+                {{ $plannings->links() }}
+            </div>
         </div>
     </div>
+
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal fade" id="deleteConfirmation" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="deleteForm" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirmation</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>Voulez-vous vraiment supprimer ce planning ?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-bs-dismiss="modal">Fermer</button>
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('js')
+<script>
+    function confirmDelete(deleteUrl) {
+        document.getElementById('deleteForm').action = deleteUrl;
+        var deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmation'));
+        deleteModal.show();
+    }
+</script>
 @endsection

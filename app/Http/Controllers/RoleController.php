@@ -56,10 +56,12 @@ class RoleController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-//
+        $role = Role::with('permissions')->findOrFail($id);
+        return view('roles.show', compact('role'));
     }
+    
 
     /**
      * Show the form for editing the specified resource.

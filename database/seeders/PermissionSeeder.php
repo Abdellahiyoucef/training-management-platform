@@ -25,6 +25,16 @@ class PermissionSeeder extends Seeder
             "ajouter-formation",
             "modifier-formation",
             "supprimer-formation",
+            "list-plannings",
+            "ajouter-plannings",
+            "modifier-plannings",
+            "supprimer-plannings",
+             "list-catalogue",
+            "ajouter-catalogue",
+            "modifier-catalogue",
+            "supprimer-catalogue",
+
+            
         ];
 
         foreach ($permissions as $permission) {

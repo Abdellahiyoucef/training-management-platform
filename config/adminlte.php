@@ -15,7 +15,7 @@ return [
     */
 
     'title' => 'gestion des formation',
-    'title_prefix' => '',
+    'title_prefix' => 'ANPT',
     'title_postfix' => '',
 
     /*
@@ -63,8 +63,8 @@ return [
     |
     */
 
-    'logo' => 'gestion des formation',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+    'logo' => 'ANPT',
+    'logo_img' => 'vendor/adminlte/dist/img/anptlogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
@@ -86,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => false,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'vendor/adminlte/dist/img/anpt.png',
             'alt' => 'Auth Logo',
             'class' => '',
             'width' => 50,
@@ -259,7 +259,7 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => 'dashboard',
     'logout_url' => 'logout',
     'login_url' => 'login',
     'register_url' => 'register',
@@ -301,11 +301,11 @@ return [
     */
 'menu' => [
     // Navbar items:
-    [
-        'type' => 'navbar-search',
-        'text' => 'search',
-        'topnav_right' => true,
-    ],
+    // [
+    //     'type' => 'navbar-search',
+    //     'text' => 'search',
+    //     'topnav_right' => true,
+    // ],
     [
         'type' => 'fullscreen-widget',
         'topnav_right' => true,
@@ -325,7 +325,7 @@ return [
     ],
     // Menu Formation
     [
-        'text' => 'Formation', 
+        'text' => 'Gestion du Formation', 
         'icon' => 'fas fa-fw fa-graduation-cap', 
         'submenu' => [
             [
@@ -339,11 +339,11 @@ return [
 
     // // Menu Catalogue
     [
-        'text' => 'Catalogue', 
+        'text' => 'Gestion du Catalogue', 
         'icon' => 'fas fa-fw fa-book',
         'submenu' => [
             [
-                'text' => 'Liste des contenus',
+                'text' => 'contenus du Catalogue',
                 'url'  => 'catalogue', 
                 'icon' => 'fas fa-list',
             ],
@@ -352,10 +352,15 @@ return [
 
     // // Menu Planning
     [
-        'text' => 'Planning', 
+        'text' => 'Gestion du Plannings', 
         'icon' => 'fas fa-fw fa-calendar-alt',  
-        'url'  => 'plannings', 
-
+        'submenu' => [
+            [
+                'text' => 'Planification des formations',
+                'url'  => 'plannings', 
+                'icon' => 'fas fa-list',
+            ],
+        ],
     ],
 
     // Menu Gestion des utilisateurs
@@ -365,7 +370,7 @@ return [
         'submenu' => [
             
     [
-        'text' => 'utilisateur',
+        'text' => 'Liste des utilisateur',
         'icon' => 'fas fa-users',
         'url'  => 'users',
     ],
@@ -381,12 +386,6 @@ return [
 ],
 
 
-// [
-// 'text' => ' formulaires',
-// 'icon' => 'fas fa-file-alt',
-// 'url'  => 'formulaires',
-// ],
-
 
 [
     'text' => 'Feedbacks',
@@ -396,78 +395,7 @@ return [
 
 
 ],
-        //  [
-        //      'text' => 'pages',
-        //      'url' => 'admin/pages',
-        //      'icon' => 'far fa-fw fa-file',
-        //      'label' => 4,
-        //      'label_color' => 'success',
-        //  ],
-        //  ['header' => 'account_settings'],
-        //  [
-        //      'text' => 'profile',
-        //      'url' => 'admin/settings',
-        //      'icon' => 'fas fa-fw fa-user',
-        //  ],
-        //  [
-        //      'text' => 'change_password',
-        //      'url' => 'admin/settings',
-        //      'icon' => 'fas fa-fw fa-lock',
-        //  ],
-        // [
-        //     'text' => 'multilevel',
-        //     'icon' => 'fas fa-fw fa-share',
-        //     'submenu' => [
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //         ],
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //             'submenu' => [
-        //                 [
-        //                     'text' => 'level_two',
-        //                     'url' => '#',
-        //                 ],
-        //                 [
-        //                     'text' => 'level_two',
-        //                     'url' => '#',
-        //                     'submenu' => [
-        //                         [
-        //                             'text' => 'level_three',
-        //                             'url' => '#',
-        //                         ],
-        //                         [
-        //                             'text' => 'level_three',
-        //                             'url' => '#',
-        //                         ],
-        //                     ],
-        //                 ],
-        //             ],
-        //         ],
-        //         [
-        //             'text' => 'level_one',
-        //             'url' => '#',
-        //         ],
-        //     ],
-        // ],
-        // ['header' => 'labels'],
-        // [
-        //     'text' => 'important',
-        //     'icon_color' => 'red',
-        //     'url' => '#',
-        // ],
-        // [
-        //     'text' => 'warning',
-        //     'icon_color' => 'yellow',
-        //     'url' => '#',
-        // ],
-        // [
-        //     'text' => 'information',
-        //     'icon_color' => 'cyan',
-        //     'url' => '#',
-        // ],
+
    
 
     /*

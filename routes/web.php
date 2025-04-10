@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use spatie\Permission\Models\HasRoles;
 use spatie\Permission\Models\Role;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\FormationController;
@@ -34,9 +35,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -62,7 +62,8 @@ Route::post('/formulaires', [FormulaireController::class, 'store'])->name('formu
 
 
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/feedbacks', [FeedbackController::class, 'index'])->name('feedbacks.index');
-    // Route::get('/feedbacks/{formation}', [FeedbackController::class, 'show'])->name('feedbacks.show');
-});
+Route::get('/feedbacks', [FeedbackController::class, 'index'])->name('feedbacks.index');
+Route::get('/feedbacks/{planning}/{section?}', [FeedbackController::class, 'show'])->name('feedbacks.show');
+Route::get('/feedbacks/{planning}/comments/{section}', [FeedbackController::class, 'showComments'])
+    ->name('feedbacks.comments');
+Route::get('/formulaires/{planning_id}/results', [FormulaireController::class, 'showResults'])->name('formulaires.results');

@@ -1,20 +1,24 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+        use App\Models\Formation;
+        use App\Models\Catalogue;
+        use App\Models\Planning;
+        use Illuminate\Http\Request;
+        use App\Models\User;
 
-class DashboardController extends Controller
-{
-    /**
-     * Display a listing of the resource.
-     */
-    // public function index()
-    // {
-    //     return view('dashboard');
-
-    // }
-
+        class DashboardController extends Controller
+        {
+            public function index()
+            {
+                $formationsCount = Formation::count();//Calculer le nombre de formations.
+                $cataloguesCount = Catalogue::count();
+                $planningsCount = Planning::count();
+                $usersCount = User::count();
+        
+                return view('dashboard', compact('formationsCount', 'cataloguesCount', 'planningsCount','usersCount'));
+            }
+        
     /**
      * Show the form for creating a new resource.
      */

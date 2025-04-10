@@ -8,7 +8,7 @@ class CatalogueController extends Controller
 {
     public function index()
     {
-        $catalogues = Catalogue::all();
+        $catalogues = Catalogue::paginate(1);
         return view('catalogue.index', compact('catalogues'));
     }
 

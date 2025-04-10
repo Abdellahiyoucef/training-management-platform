@@ -19,7 +19,8 @@ class FormationController extends Controller
 
     public function index()
     {
-        $formations = Formation::all();
+        $formations = Formation::paginate(1);
+        
         return view('formations.index', compact('formations'));
     }
 

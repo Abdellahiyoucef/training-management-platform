@@ -17,7 +17,8 @@ class FormulaireController extends Controller
         $planning = Planning::where('id', $request->input('planning_id'))->firstOrFail();
         return view('formulaires.create', compact('planning'));
     }
-    
+
+
     /**
      * Stocker un nouveau formulaire avec les réponses associées.
      */
@@ -46,12 +47,17 @@ class FormulaireController extends Controller
             'animateur_2' => 'required|string',
             'animateur_3' => 'required|string',
             'animateur_4' => 'required|string',
-            'animateur_commentaire' => 'nullable|string',
+            'animateur_commentaire' => 'required|string|max:1000',
+        ], [
+            'logistique_commentaire.required' => 'Veuillez ajouter un commentaire.',
+            'contenu_commentaire.required' => 'Veuillez ajouter un commentaire.',
+            'animateur_commentaire.required' => 'Veuillez ajouter un commentaire.',
         ]);
         // Enregistrement des réponses associées
         Reponse::create($request->all());
 
         return redirect()->back()->with('success', 'Votre évaluation a été enregistrée avec succès.');
     }
+
 }
 

@@ -109,8 +109,9 @@
                 <td>
                 <div class="mb-3">
             <label class="form-label">Commentaire :</label>
-            <textarea name="logistique_commentaire" class="form-control" placeholder="Ajouter un commentaire..."></textarea>
+            <textarea name="logistique_commentaire" class="form-control" placeholder="Ajouter un commentaire..."required></textarea>
         </div>
+        
         </td>
         </tr>
             </tbody>
@@ -391,6 +392,9 @@
                 <div class="mb-3">
             <label class="form-label">Commentaire :</label>
             <textarea name="animateur_commentaire" class="form-control" placeholder="Ajouter un commentaire..."></textarea>
+            @error('animateur_commentaire')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
         </div>
         </td>
         </tr>
@@ -401,6 +405,8 @@
 </div>
 
         <button type="submit" class="btn btn-primary">Envoyer</button>
+        
+
     </form>
 
    

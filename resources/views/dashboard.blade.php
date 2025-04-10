@@ -1,20 +1,73 @@
 @extends('adminlte::page')
 
-@section('title', 'Dashboard')
-
-@section('content_header')
-    <h1>Dashboard</h1>
-@stop
-
 @section('content')
-    <p>Welcome to this beautiful admin panel.</p>
-@stop
+<h1>Dashboard</h1>
+</br>
+<div class="container-fluid">
+    <div class="row gx-2">
+        <!-- Statistiques des formations -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="small-box bg-danger flex-grow-1">
+                <div class="inner">
+                    <h3>{{ $formationsCount ?? 'Aucune' }}</h3> 
+                    <p>Formations</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <a href="{{ route('formations.index') }}" class="small-box-footer">
+                    Plus d'informations <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
 
-@section('css')
-    {{-- Add here extra stylesheets --}}
-    {{-- <link rel="stylesheet" href="/css/admin_custom.css"> --}}
-@stop
+        <!-- Statistiques des catalogues -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="small-box bg-success flex-grow-1">
+                <div class="inner">
+                    <h3>{{ $cataloguesCount ?? 'Aucun' }}</h3> 
+                    <p>Catalogues</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <a href="{{ route('catalogue.index') }}" class="small-box-footer">
+                    Plus d'informations <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
 
-@section('js')
-    <script> console.log("Hi, I'm using the Laravel-AdminLTE package!"); </script>
-@stop
+        <!-- Statistiques des plannings -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="small-box bg-warning flex-grow-1">
+                <div class="inner">
+                    <h3>{{ $planningsCount ?? 'Aucun' }}</h3> 
+                    <p>Plannings</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <a href="{{ route('plannings.index') }}" class="small-box-footer">
+                    Plus d'informations <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistiques des utilisateurs -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="small-box bg-info flex-grow-1">
+                <div class="inner">
+                    <h3>{{ $usersCount }}</h3>
+                    <p>Utilisateurs</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <a href="{{ route('users.index') }}" class="small-box-footer">
+                    Plus d'information <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

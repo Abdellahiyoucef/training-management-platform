@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Reponse;
+use App\Models\Formulaire;
 use App\Models\Planning;
 use Illuminate\Http\Request;
 
@@ -40,7 +40,7 @@ class FeedbackController extends Controller
         $stats = [];
 
         for ($i = 1; $i <= $count; $i++) {
-            $responses = Reponse::where('planning_id', $planning_id)
+            $responses = Formulaire::where('planning_id', $planning_id)
                 ->select("{$section}_{$i} as reponse")
                 ->get()
                 ->groupBy('reponse')
@@ -65,7 +65,7 @@ class FeedbackController extends Controller
     }
 
 // Récupère les commentaires uniquement pour la section demandée
-    $comments = Reponse::where('planning_id', $planningId)
+    $comments = Formulaire::where('planning_id', $planningId)
         ->whereNotNull($commentFields[$section]) 
         ->select('nom_participant', $commentFields[$section] . ' as contenu_commentaire')
         ->get();

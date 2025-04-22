@@ -26,14 +26,15 @@ class CatalogueController extends Controller
 
         Catalogue::create($request->all());
 
-        return redirect()->route('catalogue.index')->with('success');
+        return redirect()->route('catalogue.index')->with('success', 'Le contenu a été ajouté avec succès.');
     }
      /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        //
+        $catalogue = Catalogue::findOrFail($id);
+        return view('catalogue.show', compact('catalogue'));
     }
 
     public function edit(Catalogue $catalogue)
@@ -50,12 +51,12 @@ class CatalogueController extends Controller
 
         $catalogue->update($request->all());
 
-        return redirect()->route('catalogue.index')->with('success', 'Catalogue content updated successfully.');
+        return redirect()->route('catalogue.index')->with('success', 'Le Contenu du Catalogue a été mis à jour avec succès.');
     }
 
     public function destroy(Catalogue $catalogue)
     {
         $catalogue->delete();
-        return redirect()->route('catalogue.index')->with('success', 'Catalogue content deleted successfully.');
+        return redirect()->route('catalogue.index')->with('success', 'Le Contenu du Catalogue a été supprimé avec succès.');
     }
 }

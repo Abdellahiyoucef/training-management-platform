@@ -14,6 +14,7 @@ use App\Http\Controllers\FormulaireController;
 use App\Http\Controllers\FeedbackController;
 
 
+use App\Http\Controllers\InscriptionController;
 
 
 
@@ -67,3 +68,11 @@ Route::get('/feedbacks/{planning}/{section?}', [FeedbackController::class, 'show
 Route::get('/feedbacks/{planning}/comments/{section}', [FeedbackController::class, 'showComments'])
     ->name('feedbacks.comments');
 Route::get('/formulaires/{planning_id}/results', [FormulaireController::class, 'showResults'])->name('formulaires.results');
+
+
+
+Route::get('/formations/{formation}/inscrire', [InscriptionController::class, 'inscrire'])->name('inscriptions.inscrire');
+Route::post('/formations/{formation}/inscrire', [InscriptionController::class, 'store'])->name('inscriptions.store');
+
+Route::get('/inscriptions', [InscriptionController::class, 'listFormationsWithInscrits'])->name('formations.inscrits');
+Route::get('/formations/{formation}/inscrits', [InscriptionController::class, 'showInscrits'])->name('formations.showInscrits');

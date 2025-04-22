@@ -4,14 +4,8 @@
 @section('content')
 <div class="container">
 
-@if(session('success'))
-    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
 
-    <h2>Évaluation de la formation</h2>
+    <h2 class="mb-4 text-center">Évaluation de la formation</h2>
     <form method="POST" action="{{ route('formulaires.store') }}">
         @csrf
         <div class="mb-3">
@@ -255,7 +249,7 @@
      <tr>
      <td>
     <strong>Les contenus des thèmes ont-ils été entièrement développés ?</strong>
-    <textarea class="form-control mt-2" name="contenu_6"></textarea>
+    <textarea class="form-control mt-2" name="contenu_6"required></textarea>
     </td>
     </tr>
 
@@ -264,7 +258,10 @@
                 <td>
                 <div class="mb-3">
             <label class="form-label">Commentaire :</label>
-            <textarea name="contenu_commentaire" class="form-control" placeholder="Ajouter un commentaire..."></textarea>
+            <textarea name="contenu_commentaire" class="form-control" placeholder="Ajouter un commentaire..."required></textarea>
+            @error('contenu_commentaire')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
         </div>
         </td>
         </tr>
@@ -391,7 +388,7 @@
                 <td>
                 <div class="mb-3">
             <label class="form-label">Commentaire :</label>
-            <textarea name="animateur_commentaire" class="form-control" placeholder="Ajouter un commentaire..."></textarea>
+            <textarea name="animateur_commentaire" class="form-control" placeholder="Ajouter un commentaire..."required></textarea>
             @error('animateur_commentaire')
         <div class="text-danger">{{ $message }}</div>
     @enderror
@@ -404,11 +401,24 @@
     </div>
 </div>
 
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+<button type="submit" class="btn btn-dark w-100 mt-4">Envoyer</button>
         
 
     </form>
 
    
 </div></br></br>
+@if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#3085d6'
+            });
+        });
+    </script>
+@endif
 @endsection

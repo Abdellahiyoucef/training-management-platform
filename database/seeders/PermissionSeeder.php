@@ -33,12 +33,17 @@ class PermissionSeeder extends Seeder
             "ajouter-catalogue",
             "modifier-catalogue",
             "supprimer-catalogue",
+            "liste-inscrits",
+            'Gestion des utilisateur',
+            'Gestion des rôles',
+            'Afficher le Feedbacks',
+            'voir les utilisateurs',
+            'Afficher-formulaire',
 
-            
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]); 
+            Permission::firstOrCreate(['name' => $permission]); 
         }
     }
 }

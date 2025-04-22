@@ -46,12 +46,29 @@
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endcan
+                 <a href="{{ route('catalogue.show', $catalogue->id) }}"
+                  class="btn btn-info btn-sm" title="Voir les détails">
+                  <i class="fas fa-eye"></i>
+                    </a>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
 
+            @if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#3085d6'
+            });
+        });
+    </script>
+@endif
             <!-- Pagination -->
             <div class="d-flex justify-content-center mt-3">
                 {{ $catalogues->links() }}

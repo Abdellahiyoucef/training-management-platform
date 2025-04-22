@@ -325,18 +325,23 @@ return [
     ],
     // Menu Formation
     [
-        'text' => 'Gestion du Formation', 
-        'icon' => 'fas fa-fw fa-graduation-cap', 
+        'text' => 'Gestion du Formations',
+        'icon' => 'fas fa-fw fa-graduation-cap',
         'submenu' => [
             [
                 'text' => 'Liste des formations',
-                'url'  => 'formations', 
+                'url'  => 'formations',
                 'icon' => 'fas fa-list',
             ],
-
+            [
+                'text' => 'Liste des inscrits',
+                'url'  => 'inscriptions',
+                'icon' => 'fas fa-users',
+                'can'  => 'liste-inscrits',
+            ],
         ],
     ],
-
+    
     // // Menu Catalogue
     [
         'text' => 'Gestion du Catalogue', 
@@ -367,10 +372,12 @@ return [
     [
     'text' => 'Gestion des utilisateur', 
         'icon' => 'fas fa-users',
+        'can'  => 'Gestion des utilisateur',
+
         'submenu' => [
             
     [
-        'text' => 'Liste des utilisateur',
+        'text' => 'Liste des utilisateurs',
         'icon' => 'fas fa-users',
         'url'  => 'users',
     ],
@@ -383,6 +390,8 @@ return [
     'text' => 'Gestion des rôles',
     'icon' => 'fas fa-user-shield',
     'url'  => 'roles',
+    'can'  => 'Gestion des rôles',
+
 ],
 
 
@@ -391,6 +400,8 @@ return [
     'text' => 'Feedbacks',
     'icon' => 'fas fa-comments',
     'url'  => 'feedbacks',
+    'can'  => 'Afficher le Feedbacks',
+
 ],
 
 

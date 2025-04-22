@@ -54,7 +54,7 @@ class FormulaireController extends Controller
             'animateur_commentaire.required' => 'Veuillez ajouter un commentaire.',
         ]);
         // Enregistrement des réponses associées
-        Reponse::create($request->all());
+        Formulaire::create($request->all());
 
         return redirect()->back()->with('success', 'Votre évaluation a été enregistrée avec succès.');
     }

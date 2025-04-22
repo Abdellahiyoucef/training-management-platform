@@ -50,6 +50,10 @@
                                     <i class="fas fa-trash"></i>
                                 </button>
                             @endcan
+
+    <a href="{{ route('users.show', $user->id) }}" class="btn btn-info btn-sm" title="Voir">
+        <i class="fas fa-eye"></i>
+    </a>
                         </td>
                     </tr>
                 @endforeach

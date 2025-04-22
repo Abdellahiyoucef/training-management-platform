@@ -25,4 +25,8 @@ class Formation extends Model
     {
         return $this->belongsTo(Catalogue::class);
     }
+    public function inscriptions()
+{
+    return $this->hasMany(Inscription::class);
+}
 }

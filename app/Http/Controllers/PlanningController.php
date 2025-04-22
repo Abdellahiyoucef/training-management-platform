@@ -9,7 +9,7 @@ class PlanningController extends Controller
 {
     public function index()
     {
-        $plannings = Planning::with('formation')->paginate(1);
+        $plannings = Planning::with('formation')->paginate(2);
         return view('plannings.index', compact('plannings'));
     }
 
@@ -41,10 +41,9 @@ class PlanningController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $planning = Planning::with('formation')->findOrFail($id);
+        return view('plannings.show', compact('planning'));
     }
-
-
     public function edit(Planning $planning)
     {
         $formations = Formation::all(); // Récupérer toutes les formations pour la liste déroulante

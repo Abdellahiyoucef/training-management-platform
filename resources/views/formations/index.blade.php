@@ -47,8 +47,17 @@
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endcan
+                 <a href="{{ route('formations.show', $formation->id) }}"
+                   class="btn btn-info btn-sm" title="Voir les détails">
+                   <i class="fas fa-eye"></i>
+                       </a>
+                       
+    <a href="{{ route('inscriptions.inscrire', $formation)}}" class="btn btn-success btn-sm mx-2"
+     title="S'inscrire">S'inscrire</a>
+        
                             </td>
                         </tr>
+    
                     @endforeach
                 </tbody>
             </table>
@@ -91,4 +100,17 @@
         deleteModal.show();
     }
 </script>
+@if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#3085d6'
+            });
+        });
+    </script>
+@endif
 @endsection

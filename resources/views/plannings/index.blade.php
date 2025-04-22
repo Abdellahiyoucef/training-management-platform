@@ -10,9 +10,13 @@
     <div class="card">
         <div class="card-header">
             <h3 class="card-title">Planning des formations</h3>
+            
+            @can('ajouter-plannings')
             <a href="{{ route('plannings.create') }}" class="btn btn-dark float-right mx-2">
                 <i class="fas fa-plus-circle"></i> Ajouter un Planning
             </a>
+            @endcan
+
         </div>
 
         <div class="card-body">
@@ -38,9 +42,13 @@
                             <td>{{ $planning->lieu_formation }}</td>
                             <td>{{ $planning->formation->nom_formation }}</td>
                             <td>
+
+                            @can('modifier-plannings')
                                 <a href="{{ route('plannings.edit', $planning) }}" class="btn btn-warning btn-sm"title="Modifier">
                                     <i class="fas fa-pencil-alt"></i>
                                 </a>
+                                @endcan
+
 
                                 @can('supprimer-plannings')
                                     <button type="button" class="btn btn-danger btn-sm"title="supprimer"
@@ -48,11 +56,16 @@
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endcan
-
+                  <a href="{{ route('plannings.show', $planning->id) }}"
+                class="btn btn-info btn-sm" title="Voir les détails">
+                 <i class="fas fa-eye"></i>
+                     </a>
+                                @can('Afficher-formulaire')
                                 <a href="{{ route('formulaires.create', ['planning_id' => $planning->id]) }}"
                                    class="btn btn-primary btn-sm"
                                    title="Créer le lien du formulaire d’évaluation pour la formation">
                                    <i class="fas fa-link"></i> </a>
+                                   @endcan
 
                                 <a href="{{ route('feedbacks.show', ['planning' => $planning->id]) }}"
                                    class="btn btn-success btn-sm"title="Voir les feedbacks">
@@ -103,4 +116,18 @@
         deleteModal.show();
     }
 </script>
+
+@if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: '{{ session('success') }}',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#3085d6'
+            });
+        });
+    </script>
+@endif
 @endsection

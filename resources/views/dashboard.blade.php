@@ -54,6 +54,8 @@
         </div>
 
         <!-- Statistiques des utilisateurs -->
+
+        @can('voir les utilisateurs')
         <div class="col-md-3 col-sm-6 d-flex">
             <div class="small-box bg-info flex-grow-1">
                 <div class="inner">
@@ -70,4 +72,8 @@
         </div>
     </div>
 </div>
+@endcan
+        <!-- Statistiques des role -->
+
 @endsection
+

@@ -19,7 +19,7 @@ class FormationController extends Controller
 
     public function index()
     {
-        $formations = Formation::paginate(1);
+        $formations = Formation::paginate(5);
         
         return view('formations.index', compact('formations'));
     }
@@ -38,23 +38,19 @@ class FormationController extends Controller
         ]);
 
         Formation::create($request->all());
-        return redirect()->route('formations.index')->with('success');
+        return redirect()->route('formations.index')->with('success', 'La formation a bien été ajoutée.');
     }
     
 
-//     public function showForm($id)
-// {
-//     $formation = Formation::find($id); // Récupère la formation par son ID
-//     return view('formulaire', compact('formation')); // Passe la formation à la vue
-// }
+
       /**
      * Display the specified resource.
      */
     public function show(string $id)
-    {
-        //
-    }
-
+{
+    $formation = Formation::findOrFail($id);
+    return view('formations.show', compact('formation'));
+}
 
     public function edit(Formation $formation)
     {
@@ -69,13 +65,43 @@ class FormationController extends Controller
         ]);
 
         $formation->update($request->all());
-        return redirect()->route('formations.index')->with('success', 'Formation updated successfully.');
+        return redirect()->route('formations.index')->with('success', 'Formation mis à jour avec succès.');
     }
 
     public function destroy(Formation $formation)
     {
         $formation->delete();
-        return redirect()->route('formations.index')->with('success', 'Formation deleted successfully.');
+        return redirect()->route('formations.index')->with('success', 'Formation supprimé avec succès.');
     }
 
+
+
+
+    public function inscrire(Formation $formation)
+{
+    return view('formations.confirmation', compact('formation'));
+}
+
+public function storeInscription(Request $request, Formation $formation)
+{
+// Assurez-vous que l'utilisateur est connecté
+    $user = auth()->user();
+
+// Vérifier les doublons 
+    $alreadyExists = Inscription::where('user_id', $user->id)
+                                ->where('formation_id', $formation->id)
+                                ->exists();
+
+    if ($alreadyExists) {
+        return redirect()->route('formations.index')->with('error', 'Vous êtes déjà inscrit à cette formation.');
+    }
+
+// Créer l'enregistrement
+    Inscription::create([
+        'user_id' => $user->id,
+        'formation_id' => $formation->id,
+    ]);
+
+    return redirect()->route('formations.index')->with('success', 'Inscription confirmée avec succès !');
+}
 }

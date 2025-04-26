@@ -35,36 +35,42 @@
                             <td>{{ $formation->periode_formation }}</td>
                             <td>
                                 @can('modifier-formation')
-                                    <a href="{{ route('formations.edit', $formation) }}" class="btn btn-warning btn-sm"title="Modifier">
+                                    <a href="{{ route('formations.edit', $formation) }}" class="btn btn-warning btn-sm" title="Modifier">
                                         <i class="fas fa-pencil-alt"></i>
                                     </a>
                                 @endcan
 
                                 @can('supprimer-formation')
-                                    <button type="button" class="btn btn-danger btn-sm" title="supprimer"
+                                    <button type="button" class="btn btn-danger btn-sm" title="Supprimer"
                                         data-id="{{ route('formations.destroy', $formation->id) }}" 
                                         onclick="confirmDelete(this)">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endcan
-                 <a href="{{ route('formations.show', $formation->id) }}"
-                   class="btn btn-info btn-sm" title="Voir les détails">
-                   <i class="fas fa-eye"></i>
-                       </a>
-                       
-    <a href="{{ route('inscriptions.inscrire', $formation)}}" class="btn btn-success btn-sm mx-2"
-     title="S'inscrire">S'inscrire</a>
-        
+
+                                <a href="{{ route('formations.show', $formation->id) }}"
+                                   class="btn btn-info btn-sm" title="Voir les détails">
+                                   <i class="fas fa-eye"></i>
+                                </a>
+
+                                <a href="{{ route('inscriptions.inscrire', $formation) }}" class="btn btn-success btn-sm mx-2"
+                                   title="S'inscrire">S'inscrire</a>
                             </td>
                         </tr>
-    
                     @endforeach
                 </tbody>
             </table>
 
-            <div class="d-flex justify-content-center mt-3">
-                {{ $formations->links() }}
+            <!-- ✅ Affichage du texte "Afficher 1 à 3 sur 3 résultats" -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="text-muted">
+                    Afficher {{ $formations->firstItem() }} à {{ $formations->lastItem() }} sur {{ $formations->total() }} résultats
+                </div>
+                <div>
+                    {{ $formations->links() }}
+                </div>
             </div>
+
         </div>
     </div>
 
@@ -100,6 +106,7 @@
         deleteModal.show();
     }
 </script>
+
 @if(session('success'))
     <script>
         document.addEventListener('DOMContentLoaded', function () {

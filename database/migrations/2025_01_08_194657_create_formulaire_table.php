@@ -13,32 +13,17 @@ return new class extends Migration
     {
         Schema::create('formulaire', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('planning_id')->constrained('planning')->onDelete('cascade');
             $table->string('nom_participant');
+            $table->string('commentaire');
+            $table->foreignId('planning_id')->constrained('planning')->onDelete('cascade');
+            $table->foreignId('question_id')->constrained('question')->onDelete('cascade');
+            $table->foreignId('choix_id')->constrained('choix')->onDelete('cascade');
 
-            $table->string('logistique_1');
-            $table->string('logistique_2');
-            $table->string('logistique_3');
-            $table->string('logistique_commentaire');
-      
-
-            $table->string('contenu_1');
-            $table->string('contenu_2');
-            $table->string('contenu_3');
-            $table->string('contenu_4');
-            $table->string('contenu_5');
-            $table->string('contenu_6');
-            $table->string('contenu_commentaire');
-
-
-            $table->string('animateur_1');
-            $table->string('animateur_2');
-            $table->string('animateur_3');
-            $table->string('animateur_4');
-            $table->string('animateur_commentaire');
             $table->timestamps();
+
         });
     }
+
 
 
     /**

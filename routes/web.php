@@ -57,14 +57,12 @@ Route::get('formations/{formation}/feedbacks', [FormationController::class, 'fee
 Route::resource('formations', FormationController::class);
 Route::resource('catalogue', CatalogueController::class);
 Route::resource('plannings', PlanningController::class);
-Route::get('/formulaires', [FormulaireController::class, 'create'])->name('formulaires.create');
-Route::post('/formulaires', [FormulaireController::class, 'store'])->name('formulaires.store');
-
-
+Route::get('/formulaires/{planning_id}', [FormulaireController::class, 'create'])->name('formulaires.create');
+Route::post('/formulaire.store', [FormulaireController::class, 'store'])->name('formulaire.store');
 
 
 Route::get('/feedbacks', [FeedbackController::class, 'index'])->name('feedbacks.index');
-Route::get('/feedbacks/{planning}/{section?}', [FeedbackController::class, 'show'])->name('feedbacks.show');
+Route::get('feedbacks/{planning}/{section}', [FeedbackController::class, 'show'])->name('feedbacks.show');
 Route::get('/feedbacks/{planning}/comments/{section}', [FeedbackController::class, 'showComments'])
     ->name('feedbacks.comments');
 Route::get('/formulaires/{planning_id}/results', [FormulaireController::class, 'showResults'])->name('formulaires.results');

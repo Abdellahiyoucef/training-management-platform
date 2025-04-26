@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Formulaire;
-use App\Models\Planning;
 use Illuminate\Http\Request;
+use App\Models\Planning;
+use App\Models\Formulaire;
+use App\Models\Question;
 
 class FeedbackController extends Controller
 {
@@ -14,62 +15,50 @@ class FeedbackController extends Controller
         return view('feedbacks.index', compact('formations'));
     }
 
-    public function show($planning_id, $section = 'logistique')
+    public function show($planningId, $section)
     {
-        $planning = Planning::findOrFail($planning_id);
+        // Récupérer la mise en page et son cycle associé
+        $planning = Planning::with('formation')->findOrFail($planningId);
 
+        // Récupérer toutes les questions appartenant à cette section
+        $questions = Question::where('section', $section)->get();
+
+        // Préparation des statistiques
+        $stats = [];
+        $index = 1;
+
+        foreach ($questions as $question) {
+            $responses = Formulaire::where('planning_id', $planningId)
+                                   ->where('question_id', $question->id)
+                                   ->with('choix') // لجلب النص المرتبط بالـ choix_id
+                                   ->get()
+                                   ->groupBy(fn($formulaire) => $formulaire->choix?->text_choix ?? 'Non défini')
+                                   ->map->count();
+        
+            $stats["Question $index"] = $responses;
+            $index++;
+        }
+
+        // Sections disponibles (utilisées dans les boutons de navigation)
         $sections = [
-            'logistique' => 3,
-            'contenu' => 6,
-            'animateur' => 4
+            'logistique' => 'Logistique',
+            'contenu' => 'Contenu',
+            'animateur' => 'Animateur',
         ];
 
-        if (!array_key_exists($section, $sections)) {
-            abort(404);
-        }
-
-
-// Récupère les statistiques pour la section spécifiée uniquement
-        $stats = $this->getStats($section, $sections[$section], $planning_id);
-
-        return view('feedbacks.show', compact('planning', 'stats', 'section', 'sections'));
-    }
-
-    private function getStats($section, $count, $planning_id)
-    {
-        $stats = [];
-
-        for ($i = 1; $i <= $count; $i++) {
-            $responses = Formulaire::where('planning_id', $planning_id)
-                ->select("{$section}_{$i} as reponse")
-                ->get()
-                ->groupBy('reponse')
-                ->map->count();
-
-            $stats[$i] = $responses;
-        }
-
-        return $stats;
+        return view('feedbacks.show', compact('planning', 'section', 'sections', 'stats', 'questions'));
     }
 
     public function showComments($planningId, $section)
-{
-    $commentFields = [
-        'logistique' => 'logistique_commentaire',
-        'contenu' => 'contenu_commentaire',
-        'animateur' => 'animateur_commentaire',
-    ];
+    {
+        $commentaires = Formulaire::where('planning_id', $planningId)
+    ->whereNotNull('commentaire')
+    ->select('nom_participant', 'commentaire')
+    ->whereHas('question', function ($query) use ($section) {
+        $query->where('section', $section);
+    })
+    ->get();
 
-    if (!isset($commentFields[$section])) {
-        abort(404, "Section not found");
+        return view('feedbacks.comments', compact('commentaires', 'section', 'planningId'));
     }
-
-// Récupère les commentaires uniquement pour la section demandée
-    $comments = Formulaire::where('planning_id', $planningId)
-        ->whereNotNull($commentFields[$section]) 
-        ->select('nom_participant', $commentFields[$section] . ' as contenu_commentaire')
-        ->get();
-
-    return view('feedbacks.comments', compact('comments', 'section', 'planningId'));
-}
 }

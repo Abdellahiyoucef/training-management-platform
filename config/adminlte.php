@@ -382,15 +382,14 @@ return [
         'url'  => 'users',
     ],
    
+    [
+        'text' => 'Rôles des utilisateurs',
+        'icon' => 'fas fa-user-shield',
+        'url'  => 'roles',
+        'can'  => 'Gestion des rôles',
 
+    ],
 ],
-
-],
-[
-    'text' => 'Gestion des rôles',
-    'icon' => 'fas fa-user-shield',
-    'url'  => 'roles',
-    'can'  => 'Gestion des rôles',
 
 ],
 

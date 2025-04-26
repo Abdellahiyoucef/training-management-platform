@@ -60,8 +60,13 @@
             </tbody>
         </table>
 
-        <div class="d-flex justify-content-center mt-3">
-            {{ $users->links() }}
+   <!-- Pagination + Résumé -->
+   <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="text-muted">
+                    Afficher {{ $users->firstItem() }} à {{ $users->lastItem() }} sur {{ $users->total() }} résultats
+                </div>
+                <div>
+                    {{ $users->links() }}
         </div>
     </div>
 </div>

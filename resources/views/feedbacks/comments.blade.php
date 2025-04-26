@@ -3,7 +3,7 @@
 @section('content')
 <div class="container mt-5">
     <h2 class="mb-4 text-center">
-        Commentaires pour la section : <strong>{{ ucfirst($section) }}</strong>
+        Commentaires pour la section : <strong class="mt-4 text-info">{{ ucfirst($section) }}</strong>
     </h2>
 
     <div class="card">
@@ -11,23 +11,25 @@
             Liste des Commentaires
         </div>
         <div class="card-body">
-            @if(count($comments) > 0)
-                <table class="table table-bordered">
-                    <thead class="thead-light">
-                        <tr>
-                            <th>Nom du participant</th>
-                            <th>Commentaire</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($comments as $comment)
+            @if($commentaires && $commentaires->count() > 0)
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nom du participant</th>
+                        <th>Commentaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($commentaires->unique(fn ($item) => $item->nom_participant . '_' . $item->commentaire) as $formulaire)
+                        @if ($formulaire->commentaire)
                             <tr>
-                                <td>{{ $comment->nom_participant }}</td>
-                                <td>{{ $comment->contenu_commentaire }}</td>
+                                <td>{{ $formulaire->nom_participant }}</td>
+                                <td>{{ $formulaire->commentaire }}</td>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        @endif
+                    @endforeach
+                </tbody>
+            </table>
             @else
                 <p class="text-center">Aucun commentaire pour cette section.</p>
             @endif

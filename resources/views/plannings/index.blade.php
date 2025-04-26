@@ -10,13 +10,22 @@
     <div class="card">
         <div class="card-header">
             <h3 class="card-title">Planning des formations</h3>
-            
+
             @can('ajouter-plannings')
-            <a href="{{ route('plannings.create') }}" class="btn btn-dark float-right mx-2">
-                <i class="fas fa-plus-circle"></i> Ajouter un Planning
-            </a>
+                <a href="{{ route('plannings.create') }}" class="btn btn-dark float-right mx-2">
+                    <i class="fas fa-plus-circle"></i> Ajouter un Planning
+                </a>
             @endcan
 
+            <!-- Formulaire de recherche -->
+            <form method="GET" action="{{ route('plannings.index') }}" class="float-right">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control" placeholder="Rechercher " value="{{ request('search') }}">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search"></i> 
+                    </button>
+                </div>
+            </form>
         </div>
 
         <div class="card-body">
@@ -42,45 +51,45 @@
                             <td>{{ $planning->lieu_formation }}</td>
                             <td>{{ $planning->formation->nom_formation }}</td>
                             <td>
-
-                            @can('modifier-plannings')
-                                <a href="{{ route('plannings.edit', $planning) }}" class="btn btn-warning btn-sm"title="Modifier">
-                                    <i class="fas fa-pencil-alt"></i>
-                                </a>
+                                @can('modifier-plannings')
+                                    <a href="{{ route('plannings.edit', $planning) }}" class="btn btn-warning btn-sm" title="Modifier">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
                                 @endcan
 
-
                                 @can('supprimer-plannings')
-                                    <button type="button" class="btn btn-danger btn-sm"title="supprimer"
-                                            onclick="confirmDelete('{{ route('plannings.destroy', $planning->id) }}')">
+                                    <button type="button" class="btn btn-danger btn-sm" title="supprimer" onclick="confirmDelete('{{ route('plannings.destroy', $planning->id) }}')">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endcan
-                  <a href="{{ route('plannings.show', $planning->id) }}"
-                class="btn btn-info btn-sm" title="Voir les détails">
-                 <i class="fas fa-eye"></i>
-                     </a>
-                                @can('Afficher-formulaire')
-                                <a href="{{ route('formulaires.create', ['planning_id' => $planning->id]) }}"
-                                   class="btn btn-primary btn-sm"
-                                   title="Créer le lien du formulaire d’évaluation pour la formation">
-                                   <i class="fas fa-link"></i> </a>
-                                   @endcan
 
-                                <a href="{{ route('feedbacks.show', ['planning' => $planning->id]) }}"
-                                   class="btn btn-success btn-sm"title="Voir les feedbacks">
-                                    <i class="fas fa-comments"></i>
+                                <a href="{{ route('plannings.show', $planning->id) }}" class="btn btn-info btn-sm" title="Voir les détails">
+                                    <i class="fas fa-eye"></i>
                                 </a>
 
-                            </td>
+                                @can('Afficher-formulaire')
+                                    <a href="{{ route('formulaires.create', ['planning_id' => $planning->id]) }}" class="btn btn-primary btn-sm" title="Créer le lien du formulaire d’évaluation pour la formation">
+                                        <i class="fas fa-link"></i>
+                                    </a>
+                                @endcan
+
+                                <a href="{{ route('feedbacks.show', ['planning' => $planning->id, 'section' => 'logistique']) }}" class="btn btn-success btn-sm" title="Voir les feedbacks">
+                                    <i class="fas fa-comment"></i> 
+                                </a>
+                            </td> 
                         </tr>
                     @endforeach
                 </tbody>
             </table>
 
-            <!-- Pagination -->
-            <div class="d-flex justify-content-center mt-3">
-                {{ $plannings->links() }}
+            <!-- Pagination + Résumé -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="text-muted">
+                    Afficher {{ $plannings->firstItem() }} à {{ $plannings->lastItem() }} sur {{ $plannings->total() }} résultats
+                </div>
+                <div>
+                    {{ $plannings->links() }}
+                </div>
             </div>
         </div>
     </div>
@@ -115,19 +124,17 @@
         var deleteModal = new bootstrap.Modal(document.getElementById('deleteConfirmation'));
         deleteModal.show();
     }
-</script>
 
-@if(session('success'))
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            Swal.fire({
-                icon: 'success',
-                title: 'Succès',
-                text: '{{ session('success') }}',
-                confirmButtonText: 'OK',
-                confirmButtonColor: '#3085d6'
-            });
+    @if(session('success'))
+    document.addEventListener('DOMContentLoaded', function () {
+        Swal.fire({
+            icon: 'success',
+            title: 'Succès',
+            text: '{{ session('success') }}',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#3085d6'
         });
-    </script>
-@endif
+    });
+    @endif
+</script>
 @endsection

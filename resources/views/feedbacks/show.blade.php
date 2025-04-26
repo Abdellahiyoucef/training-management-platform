@@ -2,14 +2,14 @@
 
 @section('content')
 <div class="container mt-5">
+
     <h2 class="mb-4 text-center">
         Résultats de l'évaluation de la formation :
-        <strong>{{ $planning->formation->nom_formation }}</strong>
+        <strong class="mt-4 text-danger">{{ $planning->formation->nom_formation }}</strong>
     </h2>
 
-<!-- Début de la vérification s'il y a des réponses -->
-
-@php
+<!-- Vérifier les réponses -->
+     @php
         $hasResponses = false;
         foreach ($stats as $responses) {
             if (count($responses) > 0) {
@@ -19,62 +19,78 @@
         }
     @endphp
 
-<!-- Si des réponses existent, on affiche le contenu -->
-
     @if($hasResponses)
-    <div class="card mb-4">
-        <h2 class="card-header bg-dark text-white text-center">
+
+<!-- Afficher la section actuelle -->
+     <div class="card mb-4">
+        <h2 class="card-header text-white bg-primary text-center">
             {{ ucfirst($section) }}
         </h2>
         <div class="card-body">
 
-<!-- On parcourt les questions et leurs réponses -->
+            @foreach($stats as $question => $responses)
+                @if(count($responses) > 0)
 
-    @foreach($stats as $question => $responses)
-     @if(count($responses) > 0)  <!-- Vérifier s'il y a des réponses pour la question -->
+                    <h4 class="mt-4 text-primary">{{ $question }}</h4>
 
- <!-- Affichage de la question -->
-    <h4 class="mt-3">Question {{ $question }}</h4>
-       <table class="table table-bordered">
-          <thead class="thead-light">
-              <tr>
-               <th>Réponse</th>
-               <th>Nombre de participants</th>
-                </tr>
-                  </thead>
-                 <tbody>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <table class="table table-bordered flex-fill">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Réponse</th>
+                                    <th>Nombre de participants</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($responses as $reponse => $count)
+                                    <tr>
+                                        <td>{{ $reponse }}</td>
+                                        <td>{{ $count }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
 
-<!-- Parcours des réponses et affichage du nombre de participants pour chaque réponse -->
-           @foreach($responses as $reponse => $count)
-                   <tr>
-                    <td>{{ $reponse }}</td>
-                     <td>{{ $count }}</td>
-                    </tr>
-               @endforeach
-                        </tbody>
-                    </table>
+                    </div>
+                    <hr>
+
                 @endif
             @endforeach
 
-     <a href="{{ route('feedbacks.comments', ['planning' => $planning->id, 'section' => $section]) }}" 
-        class="btn btn-info btn-sm mt-3"> Afficher les commentaires </a>
+<!-- Bouton Afficher les commentaires -->
+             <div class="text-center mt-4">
+                <a href="{{ route('feedbacks.comments', ['planning' => $planning->id, 'section' => $section]) }}" 
+                   class="btn btn-outline-dark">
+                    <i class="fas fa-comments mr-1"></i> Afficher les commentaires
+                </a>
+            </div>
+
         </div>
     </div>
 
-    <!-- Boutons de navigation dans les sections -->
-    <div class="mb-3 text-center">
-        @foreach($sections as $key => $value)
-            <a href="{{ route('feedbacks.show', ['planning' => $planning->id, 'section' => $key]) }}" 
-               class="btn btn-{{ $section == $key ? 'primary' : 'secondary' }} m-1">
-                {{ ucfirst($key) }}
-            </a>
-        @endforeach
+<!-- Onglets de section -->
+     <div class="mb-3">
+        <ul class="nav nav-tabs justify-content-center">
+            @foreach($sections as $key => $value)
+                <li class="nav-item">
+                    <a href="{{ route('feedbacks.show', ['planning' => $planning->id, 'section' => $key]) }}" 
+                       class="nav-link {{ $section == $key ? 'active' : '' }}">
+                        {{ ucfirst($key) }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
     </div>
 
     @else
-    <div class="alert alert-warning text-center mt-5">
+<!-- Message Aucune réponse -->
+     <div class="alert alert-warning text-center mt-5">
         Il n'y a pas de réponses pour cette formation.
     </div>
     @endif
+
 </div>
+
+
+
 @endsection

@@ -9,7 +9,7 @@ class Planning extends Model
 {
     use HasFactory;
     protected $table="Planning";
-    protected $fillable = ['formation_id', 'date_début', 'date_fin', 'lieu_formation', 'nom_formateur'];
+    protected $fillable = ['formations_id', 'date_début', 'date_fin', 'lieu_formation', 'nom_formateur'];
 
 
     
@@ -21,14 +21,24 @@ class Planning extends Model
   
       // Relation n:1 avec Formation
       public function formation()
-      {
-          return $this->belongsTo(Formation::class);
-      }
-  
+    {
+        return $this->belongsTo(Formation::class, 'formations_id');
+    }
+
       // Relation 1:n avec Formulaire
       public function formulaire()
       {
           return $this->hasMany(Formulaire::class);
       }
+        protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($planning) {
+        $year = now()->format('y'); // année 2025 => 25
+        $number = str_pad(static::count() + 1, 2, '0', STR_PAD_LEFT);
+        $planning->custom_id = 'PLAN-N' . $number . '-' . $year;
+    });
+}
 
 }

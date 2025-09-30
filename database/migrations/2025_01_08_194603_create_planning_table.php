@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('date_début');
             $table->date('date_fin');
             $table->string('lieu_formation');
-            $table->foreignId('formation_id')->constrained('formation')->onDelete('cascade');
+            $table->foreignId('formations_id')->constrained('formations')->onDelete('cascade');
 
             $table->timestamps();
 

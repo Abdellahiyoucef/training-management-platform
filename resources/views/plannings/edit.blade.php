@@ -1,9 +1,10 @@
 @extends('adminlte::page')
 
-@section('title', 'Modifier Planning')
+@section('title', 'Modifier un Training')
 
 @section('content_header')
-    <h1 class="text-center">Modifier un Planning</h1>
+<h3 class="text-center text-muted">Modifier un Planning </h3>
+
 @endsection
 
 @section('content')
@@ -15,8 +16,8 @@
                     @method('PUT')
 
                     <div class="row">
-                    <!-- Nom du Formateur -->
-                    <div class="form-group col-md-6">
+                        <!-- Nom du Formateur -->
+                        <div class="form-group col-md-6">
                             <label for="nom_formateur">Nom du Formateur</label>
                             <input type="text" name="nom_formateur" id="nom_formateur" class="form-control"
                                    value="{{ old('nom_formateur', $planning->nom_formateur) }}" required>
@@ -25,9 +26,9 @@
                             @enderror
                         </div>
 
-                       <!-- Lieu de Formation -->
-                       <div class="form-group col-md-6">
-                            <label for="lieu_formation">Lieu de Formation</label>
+                        <!-- Lieu de Formation -->
+                        <div class="form-group col-md-6">
+                            <label for="lieu_formation">Lieu du Training</label>
                             <input type="text" name="lieu_formation" id="lieu_formation" class="form-control"
                                    value="{{ old('lieu_formation', $planning->lieu_formation) }}" required>
                             @error('lieu_formation')
@@ -55,19 +56,19 @@
                             @enderror
                         </div>
 
-                        <!-- Formation -->
+                        <!-- Training -->
                         <div class="form-group col-md-12">
-                            <label for="formation_id">Formation</label>
-                            <select name="formation_id" id="formation_id" class="form-control" required>
-                                <option value="" disabled>Choisissez une formation</option>
+                            <label for="formations_id">Training</label>
+                            <select name="formations_id" id="formations_id" class="form-control" required>
+                                <option value="" disabled>Choisissez un training</option>
                                 @foreach($formations as $formation)
                                     <option value="{{ $formation->id }}"
-                                        {{ old('formation_id', $planning->formation_id) == $formation->id ? 'selected' : '' }}>
+                                        {{ old('formations_id', $planning->formations_id) == $formation->id ? 'selected' : '' }}>
                                         {{ $formation->nom_formation }}
                                     </option>
                                 @endforeach
                             </select>
-                            @error('formation_id')
+                            @error('formations_id')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>

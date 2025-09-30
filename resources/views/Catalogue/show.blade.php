@@ -1,32 +1,54 @@
 @extends('adminlte::page')
 
-@section('title', 'Détails du Module')
+@section('title', 'Détails du Catalogue')
 
 @section('content_header')
-<h1 class="mb-3 text-center">Détails du Module</h1>
+<h5 class="text-muted">Formation / {{ $catalogue->formation->nom_formation }}</h5>
 @endsection
 
 @section('content')
-<div class="card mx-auto shadow-sm rounded-2" style="max-width: 1000px;">
-    <div class="card-header bg-primary text-white">
-        <h3 class="card-title mb-0"><i class="fas fa-puzzle-piece"></i> Informations du Module</h3>
-    </div>
-
-    <div class="card-body">
-        <div class="row mb-3">
-            <div class="col-md-3 font-weight-bold">Nom du module :</div>
-            <div class="col-md-9">{{ $catalogue->nom_modul}}</div>
-        </div></br>
-        <div class="row mb-3">
-            <div class="col-md-3 font-weight-bold">Description :</div>
-            <div class="col-md-9">{{ $catalogue->description }}</div>
+    <!-- Carte unique pour tout afficher -->
+    <div class="card">
+       
+        <div class="card-body">
+        <h2 class="fw-bold">{{ $catalogue->formation->nom_formation }}</h2>
+        <p class="fs-1">{{ $catalogue->description }}</p>
         </div>
-    </div>
 
-    <div class="card-footer text-end">
+        <!-- Modules de la Formation -->
+     
+        <div class="card-body">
+            @if($catalogue->formation && $catalogue->formation->catalogues->count())
+                <table class="table table-bordered">
+                <thead class="bg-primary text-white">
+                <tr>
+                            <th>Module</th>
+                            <th>Objectifs</th>
+                            <th>Durée</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($catalogue->formation->catalogues as $module)
+                            <tr>
+                            <td><strong>{{ $module->module }}</strong></td>
+                            <td>{{ $module->objectifs }}</td>
+                                <td>{{ $module->duree }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p>Aucun module trouvé.</p>
+            @endif
+        </div>
+        <div class="card-footer text-end">
         <a href="{{ route('catalogue.index') }}" class="btn btn-secondary">
             <i class="fas fa-arrow-left"></i> Retour à la liste
         </a>
     </div>
-</div>
+    </div>
+    </div>
 @endsection
+
+
+  

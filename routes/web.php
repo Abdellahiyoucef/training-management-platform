@@ -18,6 +18,12 @@ use App\Http\Controllers\InscriptionController;
 
 
 
+Route::get('/notifications/mark-all-read', function () {
+    auth()->user()->unreadNotifications->markAsRead();
+    return redirect()->back();
+})->name('notifications.markAllRead');
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -71,6 +77,7 @@ Route::get('/formulaires/{planning_id}/results', [FormulaireController::class, '
 
 Route::get('/formations/{formation}/inscrire', [InscriptionController::class, 'inscrire'])->name('inscriptions.inscrire');
 Route::post('/formations/{formation}/inscrire', [InscriptionController::class, 'store'])->name('inscriptions.store');
+Route::delete('/inscriptions/{formation}', [FormationController::class, 'annulerInscription'])->name('inscriptions.destroy');
 
 Route::get('/inscriptions', [InscriptionController::class, 'listFormationsWithInscrits'])->name('formations.inscrits');
 Route::get('/formations/{formation}/inscrits', [InscriptionController::class, 'showInscrits'])->name('formations.showInscrits');

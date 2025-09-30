@@ -3,12 +3,13 @@
 @section('title', 'Liste des Rôles')
 
 @section('content_header')
-    <h1>Liste des Rôles</h1>
+    <h5 class="text-muted">Liste des Rôles</h5>
 @endsection
 
 @section('content')
     <div class="card">
         <div class="card-header">
+         <h3 class="card-title">Rôles des utilisateurs</h3>
             @can('ajouter-role')
                 <a href="{{ route('roles.create') }}" class="btn btn-dark float-right mx-2">
                     <i class="fas fa-plus-circle"></i> Ajouter un Rôle
@@ -20,7 +21,7 @@
             <table class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>id</th>
                         <th>Nom</th>
                         <th>Actions</th>
                     </tr>
@@ -39,7 +40,7 @@
 
                                 @can('supprimer-role')
                                     <button type="button" class="btn btn-danger btn-sm" title="supprimer"
-                                        data-id="{{ route('roles.destroy', $role->id) }}" 
+                                        data-id="{{ route('roles.destroy', $role->id) }}"
                                         onclick="confirmDelete(this)">
                                         <i class="fas fa-trash"></i>
                                     </button>

@@ -3,7 +3,8 @@
 @section('title', 'Modifier Formation')
 
 @section('content_header')
-    <h1 class="text-center">Modifier Formation</h1>
+<h3 class="text-center text-muted">Modifier Formation</h3>
+
 @endsection
 
 @section('content')

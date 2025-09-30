@@ -300,12 +300,7 @@ return [
     |
     */
 'menu' => [
-    // Navbar items:
-    // [
-    //     'type' => 'navbar-search',
-    //     'text' => 'search',
-    //     'topnav_right' => true,
-    // ],
+
     [
         'type' => 'fullscreen-widget',
         'topnav_right' => true,
@@ -319,13 +314,15 @@ return [
 
        // Dashboard
        [
-        'text' => 'Dashboard',
+        'text' => 'Tableau de bord',
         'icon' => 'fas fa-home',
         'url'  => 'dashboard',
     ],
+
+   
     // Menu Formation
     [
-        'text' => 'Gestion du Formations',
+        'text' => 'Gestion des Formations',
         'icon' => 'fas fa-fw fa-graduation-cap',
         'submenu' => [
             [
@@ -341,15 +338,15 @@ return [
             ],
         ],
     ],
-    
+
     // // Menu Catalogue
     [
-        'text' => 'Gestion du Catalogue', 
+        'text' => 'Gestion du Catalogue',
         'icon' => 'fas fa-fw fa-book',
         'submenu' => [
             [
                 'text' => 'contenus du Catalogue',
-                'url'  => 'catalogue', 
+                'url'  => 'catalogue',
                 'icon' => 'fas fa-list',
             ],
         ],
@@ -357,12 +354,12 @@ return [
 
     // // Menu Planning
     [
-        'text' => 'Gestion du Plannings', 
-        'icon' => 'fas fa-fw fa-calendar-alt',  
+        'text' => 'Gestion du Plannings',
+        'icon' => 'fas fa-fw fa-calendar-alt',
         'submenu' => [
             [
                 'text' => 'Planification des formations',
-                'url'  => 'plannings', 
+                'url'  => 'plannings',
                 'icon' => 'fas fa-list',
             ],
         ],
@@ -370,18 +367,18 @@ return [
 
     // Menu Gestion des utilisateurs
     [
-    'text' => 'Gestion des utilisateur', 
+    'text' => 'Gestion des utilisateur',
         'icon' => 'fas fa-users',
         'can'  => 'Gestion des utilisateur',
 
         'submenu' => [
-            
+
     [
         'text' => 'Liste des utilisateurs',
         'icon' => 'fas fa-users',
         'url'  => 'users',
     ],
-   
+
     [
         'text' => 'Rôles des utilisateurs',
         'icon' => 'fas fa-user-shield',
@@ -406,7 +403,7 @@ return [
 
 ],
 
-   
+
 
     /*
     |--------------------------------------------------------------------------
@@ -561,5 +558,5 @@ return [
     */
 
     'livewire' => false,
-    
+
 ];

@@ -3,12 +3,13 @@
 @section('title', 'Liste des utilisateurs')
 
 @section('content_header')
-    <h1>Liste des utilisateurs</h1>
+    <h5 class="text-muted">Liste des utilisateurs</h5>
 @endsection
 
 @section('content')
 <div class="card">
     <div class="card-header">
+       <h3 class="card-title">Liste des utilisateurs</h3>
         @can('ajouter-utilisateur')
             <a href="{{ route('users.create') }}" class="btn btn-dark float-right mx-2">
                 <i class="fas fa-plus-circle"></i> Ajouter un utilisateur
@@ -19,7 +20,7 @@
         <table class="table table-bordered">
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th>code</th>
                     <th>Nom</th>
                     <th>Email</th>
                     <th>Rôle</th>
@@ -29,7 +30,7 @@
             <tbody>
                 @foreach ($users as $user)
                     <tr>
-                        <td>{{ $user->id }}</td>
+                        <td>{{ $user->custom_id}}</td>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
                         <td>

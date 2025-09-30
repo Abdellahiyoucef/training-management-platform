@@ -3,17 +3,17 @@
 @section('content')
 <div class="container mt-5">
     <h2 class="mb-4 text-center">
-        Commentaires pour la section : <strong class="mt-4 text-info">{{ ucfirst($section) }}</strong>
+        Commentaires pour la section : <strong class="mt-4 text-primary">{{ ucfirst($section) }}</strong>
     </h2>
 
-    <div class="card">
-        <div class="card-header bg-dark text-white">
-            Liste des Commentaires
+    <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white">
+    Liste des Commentaires
         </div>
         <div class="card-body">
             @if($commentaires && $commentaires->count() > 0)
             <table class="table table-bordered">
-                <thead>
+                <thead class="thead-light">
                     <tr>
                         <th>Nom du participant</th>
                         <th>Commentaire</th>
@@ -38,7 +38,7 @@
 
     <div class="text-center mt-3">
         <a href="{{ route('feedbacks.show', ['planning' => $planningId, 'section' => $section]) }}" 
-           class="btn btn-secondary">
+           class="btn btn-secondary shadow">
             Retour
         </a>
     </div>

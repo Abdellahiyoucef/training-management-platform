@@ -39,7 +39,7 @@ class FormulaireController extends Controller
         foreach ($sections as $section => $_) {
             if (!isset($commentaires[$section]) || trim($commentaires[$section]) === '') {
                 return redirect()->back()->withErrors([
-                    'commentaires['.$section.']' => 'الرجاء كتابة تعليق في قسم "' . ucfirst($section) . '".'
+                    'commentaires['.$section.']' => 'Veuillez écrire un commentaire dans la section "' . ucfirst($section) . '".'
                 ])->withInput();
             }
         }

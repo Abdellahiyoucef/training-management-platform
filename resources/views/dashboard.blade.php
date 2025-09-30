@@ -1,7 +1,7 @@
 @extends('adminlte::page')
 
 @section('content')
-<h1>Dashboard</h1>
+<h1>Tableau de bord</h1>
 </br>
 <div class="container-fluid">
     <div class="row gx-2">
@@ -9,7 +9,7 @@
         <div class="col-md-3 col-sm-6 d-flex">
             <div class="small-box bg-danger flex-grow-1">
                 <div class="inner">
-                    <h3>{{ $formationsCount ?? 'Aucune' }}</h3> 
+                    <h3>{{ $formationsCount ?? 'Aucune' }}</h3>
                     <p>Formations</p>
                 </div>
                 <div class="icon">
@@ -25,7 +25,7 @@
         <div class="col-md-3 col-sm-6 d-flex">
             <div class="small-box bg-success flex-grow-1">
                 <div class="inner">
-                    <h3>{{ $cataloguesCount ?? 'Aucun' }}</h3> 
+                    <h3>{{ $cataloguesCount ?? 'Aucun' }}</h3>
                     <p>Catalogues</p>
                 </div>
                 <div class="icon">
@@ -41,7 +41,7 @@
         <div class="col-md-3 col-sm-6 d-flex">
             <div class="small-box bg-warning flex-grow-1">
                 <div class="inner">
-                    <h3>{{ $planningsCount ?? 'Aucun' }}</h3> 
+                    <h3>{{ $planningsCount ?? 'Aucun' }}</h3>
                     <p>Plannings</p>
                 </div>
                 <div class="icon">
@@ -74,7 +74,17 @@
 </div>
 @endcan
         <!-- Statistiques des role -->
-         
+
+
+
+        @foreach(auth()->user()->unreadNotifications as $notification)
+    <div class="alert alert-info">
+        Nouveau feedback sur la formation : {{ $notification->data['formation'] }}
+        <br> Par : {{ $notification->data['participant'] }}
+        <br> "{{ $notification->data['commentaire'] }}"
+    </div>
+@endforeach
+
 
 @endsection
 

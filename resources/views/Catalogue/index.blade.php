@@ -3,7 +3,7 @@
 @section('title', 'Catalogue')
 
 @section('content_header')
-    <h1>Catalogue</h1>
+<h5 class="text-muted">gestion du catalogue /Catalogue des formations </h5>
 @endsection
 
 @section('content')
@@ -18,22 +18,24 @@
         </div>
         <div class="card-body">
             <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Module</th>
-                        <th>Description</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($catalogues as $catalogue)
-                        <tr>
-                            <td>{{ $catalogue->id }}</td>
-                            <td>{{ $catalogue->nom_modul }}</td>
-                            <td>{{ $catalogue->description }}</td>
-                            <td>
-                                @can('modifier-catalogue')
+            <thead>
+    <tr>
+        <th>code</th>
+        <th>Formation</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+<tbody>
+@foreach($catalogues as $catalogue)
+<tr>
+    <td>{{ $catalogue->custom_id }}</td>
+    <td>{{ $catalogue->formation->nom_formation }}</td>
+    <td>{{ $catalogue->description }}</td>
+    <td>
+
+                     @can('modifier-catalogue')
                                     <a href="{{ route('catalogue.edit', $catalogue) }}" class="btn btn-warning btn-sm"title="Modifier">
                                         <i class="fas fa-pencil-alt"></i>
                                     </a>
@@ -41,7 +43,7 @@
 
                                 @can('supprimer-catalogue')
                                     <button type="button" class="btn btn-danger btn-sm" title="supprimer"
-                                        data-id="{{ route('catalogue.destroy', $catalogue->id) }}" 
+                                        data-id="{{ route('catalogue.destroy', $catalogue->id) }}"
                                         onclick="confirmDelete(this)">
                                         <i class="fas fa-trash"></i>
                                     </button>
@@ -49,7 +51,7 @@
 
                                 <a href="{{ route('catalogue.show', $catalogue->id) }}"
                                    class="btn btn-info btn-sm" title="Voir les détails">
-                                    <i class="fas fa-eye"></i>
+                                    <i class="fas fa-eye"> détails</i>
                                 </a>
                             </td>
                         </tr>
@@ -57,7 +59,7 @@
                 </tbody>
             </table>
 
-            <!-- Pagination + Résumé -->
+            <!-- Pagination -->
             <div class="d-flex justify-content-between align-items-center mt-3">
                 <div class="text-muted">
                     Afficher {{ $catalogues->firstItem() }} à {{ $catalogues->lastItem() }} sur {{ $catalogues->total() }} résultats
@@ -115,3 +117,32 @@
     }
 </script>
 @endsection
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

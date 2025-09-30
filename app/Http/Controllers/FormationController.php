@@ -1,33 +1,26 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Formation;
+use App\Models\Catalogue;
 use Illuminate\Http\Request;
+use App\Models\Inscription;
+
 
 class FormationController extends Controller
 {
-
-    // public function __construct()
-    // {
-    //  $this->middleware(['permission:list-formation|ajouter-formation|
-    //  modifier-formation|supprimer-formation'],["only"=>["index"]]);
-    //  $this->middleware(['permission:ajouter-formation'],["only"=>["create","store"]]);
-    //  $this->middleware(['permission:modifier-formation'],["only"=>["edit","update"]]);
-    //  $this->middleware(['permission:supprimer-formation'],["only"=>["destroy"]]);
-
-    // }    
-
     public function index()
     {
-        $formations = Formation::paginate(5);
-        
-        return view('formations.index', compact('formations'));
-    }
+        // $formations = Formation::paginate(5);
+            $formations = Formation::with('inscriptions')->paginate(5);
 
+      return view('formations.index', compact('formations'));
+    }
+  
     public function create()
     {
-        return view('formations.create');
-        
+        return view('formations.create');  
     }
 
     public function store(Request $request)
@@ -41,11 +34,6 @@ class FormationController extends Controller
         return redirect()->route('formations.index')->with('success', 'La formation a bien été ajoutée.');
     }
     
-
-
-      /**
-     * Display the specified resource.
-     */
     public function show(string $id)
 {
     $formation = Formation::findOrFail($id);
@@ -74,34 +62,43 @@ class FormationController extends Controller
         return redirect()->route('formations.index')->with('success', 'Formation supprimé avec succès.');
     }
 
-
-
-
     public function inscrire(Formation $formation)
 {
     return view('formations.confirmation', compact('formation'));
 }
-
 public function storeInscription(Request $request, Formation $formation)
 {
-// Assurez-vous que l'utilisateur est connecté
+    $user = auth()->user();
+    $max = 10;
+
+    $nombreInscrits = Inscription::where('formation_id', $formation->id)->count();
+
+    if ($nombreInscrits < $max) {
+        Inscription::create([
+            'user_id' => $user->id,
+            'formation_id' => $formation->id,
+        ]);
+
+        return redirect()->route('formations.index')
+                         ->with('success', 'Votre inscription a été enregistrée avec succès.');
+    } else {
+        return redirect()->back()
+                         ->with('error', 'Le nombre maximum de participants est atteint.');
+    }
+}
+
+public function annulerInscription(Formation $formation)
+{
     $user = auth()->user();
 
-// Vérifier les doublons 
-    $alreadyExists = Inscription::where('user_id', $user->id)
+    $inscription = Inscription::where('user_id', $user->id)
                                 ->where('formation_id', $formation->id)
-                                ->exists();
+                                ->first();
 
-    if ($alreadyExists) {
-        return redirect()->route('formations.index')->with('error', 'Vous êtes déjà inscrit à cette formation.');
-    }
+   
+        $inscription->delete();
+        return redirect()->route('formations.index')->with('success', 'Votre inscription a été annulée.');
+    
 
-// Créer l'enregistrement
-    Inscription::create([
-        'user_id' => $user->id,
-        'formation_id' => $formation->id,
-    ]);
-
-    return redirect()->route('formations.index')->with('success', 'Inscription confirmée avec succès !');
 }
 }

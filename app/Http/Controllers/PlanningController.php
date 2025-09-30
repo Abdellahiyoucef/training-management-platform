@@ -9,10 +9,10 @@ class PlanningController extends Controller
 {
     public function index()
     {
-        $plannings = Planning::with('formation')->paginate(2);
+        $plannings = Planning::with('formation')->paginate(10);
         return view('plannings.index', compact('plannings'));
     }
-
+ 
     public function create()
     {
         $formations = Formation::all(); // Récupérer toutes les formations pour la liste déroulante
@@ -21,37 +21,33 @@ class PlanningController extends Controller
 
     public function store(Request $request)
     {
-        // Validation des champs
         $validated = $request->validate([
             'nom_formateur' => 'required|string|max:255',
-            'date_début' => 'required|date',  
+            'date_début' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_début',
             'lieu_formation' => 'required|string|max:255',
-            'formation_id' => 'required|exists:formation,id',  
+            'formations_id' => 'required|exists:formations,id',  // تأكد من استخدام اسم الجدول الصحيح
         ]);
     
-        // Création du planning
         Planning::create($validated);
     
         return redirect()->route('plannings.index')->with('success', 'Planning créé avec succès.');
     }
-
+    
       /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        $planning = Planning::with('formation')->findOrFail($id);
-        return view('plannings.show', compact('planning'));
+        //
     }
+
+
     public function edit(Planning $planning)
     {
         $formations = Formation::all(); // Récupérer toutes les formations pour la liste déroulante
         return view('plannings.edit', compact('planning', 'formations'));
     }
-
-
-    
 
     public function update(Request $request, Planning $planning)
     {
@@ -61,7 +57,7 @@ class PlanningController extends Controller
             'date_début' => 'required|date', 
             'date_fin' => 'required|date|after_or_equal:date_début',
             'lieu_formation' => 'required|string|max:255',
-            'formation_id' => 'required|exists:formation,id',
+            'formations_id' => 'required|exists:formations,id',
         ]);
 
         $planning->update($request->all());

@@ -8,21 +8,28 @@ use Illuminate\Database\Eloquent\Model;
 class Catalogue extends Model
 {
     use HasFactory;
-    protected $table="Catalogue";
-    protected $fillable = ['nom_modul','description'];
 
-    
+    protected $fillable = ['formations_id', 'description', 'module', 'duree', 'objectifs', 'custom_id'];
 
-    
-       // Relation n:1 avec Admin
-       public function admin()
-       {
-           return $this->belongsTo(Admin::class);
-       }
-   
-       // Relation 1:n avec Formation
-       public function formation()
-       {
-           return $this->hasMany(Formation::class);
-       }
+    public function formation()
+    {
+        return $this->belongsTo(Formation::class, 'formations_id');
+    }
+
+    // Relation n:1 avec Admin
+    public function admin()
+    {
+        return $this->belongsTo(Admin::class);
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($catalogue) {
+            $year = now()->format('y');
+            $number = str_pad(static::count() + 1, 2, '0', STR_PAD_LEFT);
+            $catalogue->custom_id = 'CAT-N' . $number . '-' . $year;
+        });
+    }
 }

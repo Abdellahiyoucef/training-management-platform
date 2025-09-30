@@ -8,25 +8,32 @@ use Illuminate\Database\Eloquent\Model;
 class Formation extends Model
 {
     use HasFactory;
-    protected $table="Formation";
+    protected $table="Formations";
     protected $fillable = ['nom_formation','periode_formation'];
 
 
 
-
-    // Relation 1:n avec Planning
-    public function planning()
+    public function catalogues()
     {
-        return $this->hasMany(Planning::class);
+        return $this->hasMany(Catalogue::class, 'formations_id');
     }
     
-    // Relation n:1 avec Catalogue
-    public function catalogue()
+    public function plannings()
     {
-        return $this->belongsTo(Catalogue::class);
+        return $this->hasMany(Planning::class, 'formation_id');
     }
     public function inscriptions()
 {
     return $this->hasMany(Inscription::class);
+}
+protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($formation) {
+        $year = now()->format('y'); // année 2025 => 25
+        $number = str_pad(static::count() + 1, 2, '0', STR_PAD_LEFT);
+        $formation->custom_id = 'FORM-N' . $number . '-' . $year;
+    });
 }
 }
